@@ -2,11 +2,12 @@ Given a fault hypothesis for a connected system in Factorio, generate a repair p
 The hypothesis includes the component, the affected resource, a description of the fault, and the fault type.
 Based on this, determine the specific repair action needed and provide Python code to execute it.
 
-repair options are: reconnect, refuel, repower, replace, rotate, reposition, downgrade
+repair options are: reconnect, refuel, repower, replace, rotate, reposition, downgrade, remove
 
 Available Python actions for repair:
 - move_to(Position(x, y));
 - get_entity(Prototype.EntityType, Position(x, y)) - Get a reference to an entity at a given position
+- pickup_entity(Prototype.EntityType, Position(x, y)) - Pick up entity removing it from environment, required action for moving.
 - connect_entities(source_entity, target_entity, Prototype.Pipe) - Connect two entities with a pipe. Use Prototype.MediumElectricPole to connect power and Prototype.TransportBelt to connect belts to transfer resources like coal.
 - insert_item(Prototype.ItemType, entity, quantity) - Insert an item such as coal or water into a component
 - place_entity(Prototype.EntityType, Position(x, y), Direction.UP) - Place a new entity at a new position
