@@ -1016,6 +1016,11 @@ class LLM:
         temperature = config["temperature"]
         model = config["model"]
         num_results = config["number-of-results"]
+        #only pass reasoning_effort when the template config sets it
+        llm_kwargs = {}
+        if config.get("reasoning-effort") is not None:
+            llm_kwargs["reasoning_effort"] = config["reasoning-effort"]
+            print("Using reasoning effort " + str(config["reasoning-effort"]))
         #more advanced models (gpt-5, o1, o3, o3-mini, etc.) cannot accept temperature setting
         print ("Model:" + model)
         if config["response-type"] == "json":
@@ -1024,7 +1029,7 @@ class LLM:
                 llm = ChatOpenAI(model_name=model, temperature=temperature).bind(response_format={"type": "json_object"})
             else:
                 print("Using model " + model + " without temperature setting")
-                llm = ChatOpenAI(model_name=model).bind(response_format={"type": "json_object"})
+                llm = ChatOpenAI(model_name=model, **llm_kwargs).bind(response_format={"type": "json_object"})
         else:
             if num_results == 1:
                 if model == "gpt-4o" or model == "gpt-4o-2024-08-06" or model == "gpt-4.1" or model == "gpt-4.1-mini":
@@ -1032,14 +1037,14 @@ class LLM:
                     llm = ChatOpenAI(model_name=model, temperature=temperature) #.bind(logprobs=True) 
                 else:
                     print("Using model " + model + " without temperature setting")
-                    llm = ChatOpenAI(model_name=model)# reasoning_effort="low")#
+                    llm = ChatOpenAI(model_name=model, **llm_kwargs)# reasoning_effort="low")#
             else:
                 if model == "gpt-4o" or model == "gpt-4o-2024-08-06" or model == "gpt-4.1" or model == "gpt-4.1-mini":
                     print("Using model " + model + " with temperature setting")
                     llm = ChatOpenAI(model_name=model, temperature=temperature).bind(logprobs=True).bind(top_logprobs=num_results)
                 else:
                     print("Using model " + model + " without temperature setting")
-                    llm = ChatOpenAI(model_name=model).bind(logprobs=True).bind(top_logprobs=num_results)
+                    llm = ChatOpenAI(model_name=model, **llm_kwargs).bind(logprobs=True).bind(top_logprobs=num_results)
                 
         system_input = system_prompt
         user_input = user_prompt
@@ -1048,7 +1053,15 @@ class LLM:
             ("system", system_input),
             ("human", user_input),
         ]
-        
+
+
+        #llm may be wrapped by .bind(); unwrap to reach the ChatOpenAI settings
+        chat_model = getattr(llm, "bound", llm)
+        bound_kwargs = getattr(llm, "kwargs", {})
+        print("ChatOpenAI settings: model=" + str(chat_model.model_name)
+              + ", reasoning_effort=" + str(chat_model.reasoning_effort)
+              + ", temperature=" + str(chat_model.temperature)
+              + (", bound=" + str(bound_kwargs) if bound_kwargs else ""))
         print("System prompt:")
         print(system_input)
         #if not self.print_template:
