@@ -1,0 +1,21 @@
+{
+    "llm-template": "hypothesis-test-structural-repair",
+    "example-context": "simple-context",
+    "examples": [
+        "repair-simple"
+    ],
+    "domain": "factorio",
+    "system-prompt": "hypothesis-test-repair",
+    "world-context": false,
+    "soar-context": false,
+    "history-context": [],
+    "prompt-template": "discrepancy-structural-hypothesis",
+    "repair-prompt": false,
+    "response-type": "json",
+    "output-template": "output",
+    "model": "gpt-6-luna",
+    "reasoning-effort": "none",
+    "api": "langchain",
+    "number-of-results": 1,
+    "temperature": 0.0
+}
