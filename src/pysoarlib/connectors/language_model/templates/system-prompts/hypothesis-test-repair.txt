@@ -11,7 +11,7 @@ Available Python actions for repair:
 - replace_entity(Prototype.EntityType, Position(x, y)) - Replace the entity with a new version.
 - connect_entities(source_entity, target_entity, Prototype.Pipe) - Connect two entities with a pipe. Use Prototype.MediumElectricPole to connect power and Prototype.TransportBelt to connect belts to transfer resources like coal.
 - insert_item(Prototype.ItemType, entity, quantity) - Insert an item such as coal or water into a component
-- place_entity(Prototype.EntityType, Position(x, y), Direction.UP) - Place a new entity at a new position
+- place_entity(Prototype.EntityType, Direction.UP, Position(x, y)) - Place a new entity at a new position
 - rotate_entity(entity, Direction.RIGHT) - Rotate an entity to a new direction to properly face connections (do not rotate to same direction it already is in)
 - set_entity_recipe(get_entity(Prototype.EntityType, Position(x, y)), Prototype.ItemType)
 
